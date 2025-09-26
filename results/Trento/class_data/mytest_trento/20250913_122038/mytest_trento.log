@@ -1,0 +1,481 @@
+2025-09-13 12:20:38,969| ========================================================================================
+2025-09-13 12:20:38,969| experiment log file saved at results/class_data\mytest_trento\20250913_122038
+2025-09-13 12:20:38,969| *******************       start  args      *******************
+2025-09-13 12:20:38,969| model_type:mytest
+2025-09-13 12:20:38,969| dataset_name:trento
+2025-09-13 12:20:38,969| batch_size:144
+2025-09-13 12:20:38,969| pca_components:30
+2025-09-13 12:20:38,969| hsi_channels:30
+2025-09-13 12:20:38,969| lidar_channels:1
+2025-09-13 12:20:38,969| num_tokens:121
+2025-09-13 12:20:38,969| hsi_patch_size:11
+2025-09-13 12:20:38,969| lidar_patch_size:11
+2025-09-13 12:20:38,969| epochs:200
+2025-09-13 12:20:38,969| times:1
+2025-09-13 12:20:38,969| lr:0.0005
+2025-09-13 12:20:38,969| work_dirs:results/class_data\mytest_trento\20250913_122038
+2025-09-13 12:20:38,969| seed:0
+2025-09-13 12:20:38,969| color_map_dir:results/class_picture
+2025-09-13 12:20:38,969| device:cuda:0
+2025-09-13 12:20:38,969| num_classes:6
+2025-09-13 12:20:38,969| time:20250913_122038
+2025-09-13 12:20:38,969| log_file_name:mytest_trento.log
+2025-09-13 12:20:38,969| logger:<Logger logger (DEBUG)>
+2025-09-13 12:20:38,969| *******************        end   args     *******************
+2025-09-13 12:20:39,081| hsi data shape: (166, 600, 63)
+2025-09-13 12:20:39,082| Lidar data shape:(166, 600)
+2025-09-13 12:20:39,082| Label shape:(166, 600)
+2025-09-13 12:20:39,082| 
+... ... PCA tranformation ... ...
+2025-09-13 12:20:39,121| Data shape after PCA: (166, 600, 30)
+2025-09-13 12:20:39,124| num_classes = 6
+2025-09-13 12:20:39,170| 
+... ... create train & test data ... ...
+2025-09-13 12:20:39,243| Train size:819
+2025-09-13 12:20:39,243| Test size: 29395
+2025-09-13 12:20:39,243| 
+Class distribution:
+2025-09-13 12:20:39,243| Apples: Train samples = 129, Test samples = 3905
+2025-09-13 12:20:39,243| Buildings: Train samples = 125, Test samples = 2778
+2025-09-13 12:20:39,243| Ground: Train samples = 105, Test samples = 374
+2025-09-13 12:20:39,243| Woods: Train samples = 154, Test samples = 8969
+2025-09-13 12:20:39,244| Vineyard: Train samples = 184, Test samples = 10317
+2025-09-13 12:20:39,244| Roads: Train samples = 122, Test samples = 3052
+2025-09-13 12:20:39,244| 
+Class distribution:
+2025-09-13 12:20:39,244| Class 1: Train samples = 129, Test samples = 3905
+2025-09-13 12:20:39,244| Class 2: Train samples = 125, Test samples = 2778
+2025-09-13 12:20:39,244| Class 3: Train samples = 105, Test samples = 374
+2025-09-13 12:20:39,244| Class 4: Train samples = 154, Test samples = 8969
+2025-09-13 12:20:39,244| Class 5: Train samples = 184, Test samples = 10317
+2025-09-13 12:20:39,244| Class 6: Train samples = 122, Test samples = 3052
+2025-09-13 12:20:39,244| 
+-----Selecting Small Cube from the Original Cube Data-----
+2025-09-13 12:20:39,244| begin
+2025-09-13 12:20:46,251| after transpose: hsi_train: (819, 30, 11, 11)
+2025-09-13 12:20:46,251| after transpose: hsi_test: (29395, 30, 11, 11)
+2025-09-13 12:20:46,251| after transpose: lidar_train_data: (819, 11, 11)
+2025-09-13 12:20:46,251| after transpose: lidar_test_data: (29395, 11, 11)
+2025-09-13 12:20:46,261| end
+2025-09-13 12:20:46,347| 
+
+========== Model Architecture ==========
+2025-09-13 12:20:46,347| MYtest(
+  (FAB): FreqAttnBlock(
+    (conv1): ConvNormLayer(
+      (conv): Conv2d(30, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (norm): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (conv2): ConvNormLayer(
+      (conv): Conv2d(30, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (norm): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (bottlenecks): Sequential(
+      (0): RepVggBlock(
+        (conv1): ConvNormLayer(
+          (conv): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (norm): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (act): Identity()
+        )
+        (conv2): ConvNormLayer(
+          (conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (norm): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (act): Identity()
+        )
+        (act): SiLU(inplace=True)
+      )
+      (1): RepVggBlock(
+        (conv1): ConvNormLayer(
+          (conv): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (norm): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (act): Identity()
+        )
+        (conv2): ConvNormLayer(
+          (conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (norm): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (act): Identity()
+        )
+        (act): SiLU(inplace=True)
+      )
+      (2): RepVggBlock(
+        (conv1): ConvNormLayer(
+          (conv): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (norm): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (act): Identity()
+        )
+        (conv2): ConvNormLayer(
+          (conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (norm): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (act): Identity()
+        )
+        (act): SiLU(inplace=True)
+      )
+    )
+    (conv3): Identity()
+    (attn): Sequential(
+      (0): AdaptiveAvgPool2d(output_size=1)
+      (1): Conv2d(64, 16, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (2): ReLU()
+      (3): Conv2d(16, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (4): Sigmoid()
+    )
+    (freq_gate): Sequential(
+      (0): AdaptiveAvgPool2d(output_size=1)
+      (1): Conv2d(64, 16, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (2): ReLU()
+      (3): Conv2d(16, 64, kernel_size=(1, 1), stride=(1, 1))
+      (4): Sigmoid()
+    )
+  )
+  (DCCA): DWConvCrossBlock(
+    (conv1): Sequential(
+      (0): Conv2d(1, 6, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(6, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): GELU(approximate='none')
+    )
+    (conv2): Sequential(
+      (0): Conv2d(6, 6, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=6, bias=False)
+      (1): BatchNorm2d(6, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): GELU(approximate='none')
+    )
+    (conv3): Sequential(
+      (0): Conv2d(6, 6, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=6, bias=False)
+      (1): BatchNorm2d(6, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): GELU(approximate='none')
+    )
+    (conv4): Sequential(
+      (0): Conv2d(6, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cross_attn): MultiheadAttention(
+      (out_proj): NonDynamicallyQuantizableLinear(in_features=6, out_features=6, bias=True)
+    )
+    (attn_align): Conv2d(6, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+  )
+  (to_patch_embedding_hsi): Linear(in_features=64, out_features=64, bias=True)
+  (to_patch_embedding_lidar): Linear(in_features=64, out_features=64, bias=True)
+  (dropout): Dropout(p=0.1, inplace=False)
+  (transformer1): Transformer(
+    (layers): ModuleList(
+      (0-4): 5 x ModuleList(
+        (0): Residual(
+          (fn): PreNorm(
+            (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (fn): Attention(
+              (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+              (to_out): Sequential(
+                (0): Linear(in_features=64, out_features=64, bias=True)
+                (1): Dropout(p=0.1, inplace=False)
+              )
+            )
+          )
+        )
+        (1): Residual(
+          (fn): PreNorm(
+            (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (fn): FeedForward(
+              (net): Sequential(
+                (0): Linear(in_features=64, out_features=256, bias=True)
+                (1): GELU(approximate='none')
+                (2): Dropout(p=0.1, inplace=False)
+                (3): Linear(in_features=256, out_features=64, bias=True)
+                (4): Dropout(p=0.1, inplace=False)
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+  (transformer2): Transformer(
+    (layers): ModuleList(
+      (0-4): 5 x ModuleList(
+        (0): Residual(
+          (fn): PreNorm(
+            (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (fn): Attention(
+              (to_qkv): Linear(in_features=64, out_features=192, bias=False)
+              (to_out): Sequential(
+                (0): Linear(in_features=64, out_features=64, bias=True)
+                (1): Dropout(p=0.1, inplace=False)
+              )
+            )
+          )
+        )
+        (1): Residual(
+          (fn): PreNorm(
+            (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (fn): FeedForward(
+              (net): Sequential(
+                (0): Linear(in_features=64, out_features=256, bias=True)
+                (1): GELU(approximate='none')
+                (2): Dropout(p=0.1, inplace=False)
+                (3): Linear(in_features=256, out_features=64, bias=True)
+                (4): Dropout(p=0.1, inplace=False)
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+  (duse_attention): DuSEAttention2D(
+    (avg_pool_ch1): AdaptiveAvgPool2d(output_size=1)
+    (avg_pool_ch2): AdaptiveAvgPool2d(output_size=1)
+    (fc_comb_conv): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1))
+    (fc_ch1_conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+    (fc_ch2_conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+    (dw_conv_ch1): Conv2d(64, 1, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (dw_conv_ch2): Conv2d(64, 1, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (conv_comb): Conv2d(2, 1, kernel_size=(1, 1), stride=(1, 1))
+    (bn_spatial): BatchNorm2d(1, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (conv_fuse_ch1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (bn_fuse_ch1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (conv_fuse_ch2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (bn_fuse_ch2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  )
+  (mlp_head0): Linear(in_features=64, out_features=1, bias=True)
+  (mlp_head1): Sequential(
+    (0): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+    (1): Linear(in_features=128, out_features=6, bias=True)
+  )
+)
+2025-09-13 12:20:46,351| ==================================================
+
+2025-09-13 12:20:46,351| Total Parameters: 747,922
+2025-09-13 12:20:46,351| Trainable Parameters: 747,922
+2025-09-13 12:20:46,351| ==================================================
+
+2025-09-13 12:20:47,053| [1-Epoch: 1]   [loss avg: 5.9948]   [current loss: 0.4880]
+2025-09-13 12:20:47,296| [1-Epoch: 2]   [loss avg: 3.8669]   [current loss: 0.1614]
+2025-09-13 12:20:47,538| [1-Epoch: 3]   [loss avg: 2.8745]   [current loss: 0.1148]
+2025-09-13 12:20:47,780| [1-Epoch: 4]   [loss avg: 2.3105]   [current loss: 0.0940]
+2025-09-13 12:20:48,025| [1-Epoch: 5]   [loss avg: 1.9410]   [current loss: 0.0757]
+2025-09-13 12:20:48,257| [1-Epoch: 6]   [loss avg: 1.6719]   [current loss: 0.0730]
+2025-09-13 12:20:48,491| [1-Epoch: 7]   [loss avg: 1.4674]   [current loss: 0.0328]
+2025-09-13 12:20:48,727| [1-Epoch: 8]   [loss avg: 1.3091]   [current loss: 0.0296]
+2025-09-13 12:20:48,962| [1-Epoch: 9]   [loss avg: 1.1816]   [current loss: 0.0259]
+2025-09-13 12:20:49,197| [1-Epoch: 10]   [loss avg: 1.0777]   [current loss: 0.0275]
+2025-09-13 12:20:49,418| [1-Epoch: 11]   [loss avg: 0.9903]   [current loss: 0.0187]
+2025-09-13 12:20:49,651| [1-Epoch: 12]   [loss avg: 0.9174]   [current loss: 0.0290]
+2025-09-13 12:20:49,875| [1-Epoch: 13]   [loss avg: 0.8554]   [current loss: 0.0256]
+2025-09-13 12:20:50,094| [1-Epoch: 14]   [loss avg: 0.8010]   [current loss: 0.0135]
+2025-09-13 12:20:50,332| [1-Epoch: 15]   [loss avg: 0.7528]   [current loss: 0.0111]
+2025-09-13 12:20:50,568| [1-Epoch: 16]   [loss avg: 0.7101]   [current loss: 0.0108]
+2025-09-13 12:20:50,810| [1-Epoch: 17]   [loss avg: 0.6720]   [current loss: 0.0093]
+2025-09-13 12:20:51,048| [1-Epoch: 18]   [loss avg: 0.6378]   [current loss: 0.0092]
+2025-09-13 12:20:51,285| [1-Epoch: 19]   [loss avg: 0.6070]   [current loss: 0.0085]
+2025-09-13 12:20:51,525| [1-Epoch: 20]   [loss avg: 0.5791]   [current loss: 0.0085]
+2025-09-13 12:20:51,765| [1-Epoch: 21]   [loss avg: 0.5538]   [current loss: 0.0085]
+2025-09-13 12:20:51,997| [1-Epoch: 22]   [loss avg: 0.5306]   [current loss: 0.0080]
+2025-09-13 12:20:52,233| [1-Epoch: 23]   [loss avg: 0.5094]   [current loss: 0.0078]
+2025-09-13 12:20:52,468| [1-Epoch: 24]   [loss avg: 0.4898]   [current loss: 0.0059]
+2025-09-13 12:20:52,702| [1-Epoch: 25]   [loss avg: 0.4717]   [current loss: 0.0062]
+2025-09-13 12:20:52,920| [1-Epoch: 26]   [loss avg: 0.4549]   [current loss: 0.0060]
+2025-09-13 12:20:53,135| [1-Epoch: 27]   [loss avg: 0.4393]   [current loss: 0.0055]
+2025-09-13 12:20:53,369| [1-Epoch: 28]   [loss avg: 0.4247]   [current loss: 0.0053]
+2025-09-13 12:20:53,607| [1-Epoch: 29]   [loss avg: 0.4111]   [current loss: 0.0049]
+2025-09-13 12:20:53,849| [1-Epoch: 30]   [loss avg: 0.3983]   [current loss: 0.0046]
+2025-09-13 12:20:54,080| [1-Epoch: 31]   [loss avg: 0.3865]   [current loss: 0.0078]
+2025-09-13 12:20:54,302| [1-Epoch: 32]   [loss avg: 0.3752]   [current loss: 0.0045]
+2025-09-13 12:20:54,534| [1-Epoch: 33]   [loss avg: 0.3649]   [current loss: 0.0046]
+2025-09-13 12:20:54,750| [1-Epoch: 34]   [loss avg: 0.3551]   [current loss: 0.0039]
+2025-09-13 12:20:54,992| [1-Epoch: 35]   [loss avg: 0.3456]   [current loss: 0.0039]
+2025-09-13 12:20:55,214| [1-Epoch: 36]   [loss avg: 0.3366]   [current loss: 0.0037]
+2025-09-13 12:20:55,450| [1-Epoch: 37]   [loss avg: 0.3282]   [current loss: 0.0035]
+2025-09-13 12:20:55,684| [1-Epoch: 38]   [loss avg: 0.3201]   [current loss: 0.0037]
+2025-09-13 12:20:55,901| [1-Epoch: 39]   [loss avg: 0.3124]   [current loss: 0.0031]
+2025-09-13 12:20:56,136| [1-Epoch: 40]   [loss avg: 0.3051]   [current loss: 0.0037]
+2025-09-13 12:20:56,354| [1-Epoch: 41]   [loss avg: 0.2981]   [current loss: 0.0032]
+2025-09-13 12:20:56,572| [1-Epoch: 42]   [loss avg: 0.2914]   [current loss: 0.0029]
+2025-09-13 12:20:56,805| [1-Epoch: 43]   [loss avg: 0.2850]   [current loss: 0.0027]
+2025-09-13 12:20:57,044| [1-Epoch: 44]   [loss avg: 0.2789]   [current loss: 0.0030]
+2025-09-13 12:20:57,267| [1-Epoch: 45]   [loss avg: 0.2731]   [current loss: 0.0027]
+2025-09-13 12:20:57,507| [1-Epoch: 46]   [loss avg: 0.2675]   [current loss: 0.0025]
+2025-09-13 12:20:57,739| [1-Epoch: 47]   [loss avg: 0.2621]   [current loss: 0.0025]
+2025-09-13 12:20:57,955| [1-Epoch: 48]   [loss avg: 0.2569]   [current loss: 0.0022]
+2025-09-13 12:20:58,187| [1-Epoch: 49]   [loss avg: 0.2520]   [current loss: 0.0022]
+2025-09-13 12:20:58,408| [1-Epoch: 50]   [loss avg: 0.2472]   [current loss: 0.0022]
+2025-09-13 12:20:58,627| [1-Epoch: 51]   [loss avg: 0.2426]   [current loss: 0.0021]
+2025-09-13 12:20:58,860| [1-Epoch: 52]   [loss avg: 0.2382]   [current loss: 0.0020]
+2025-09-13 12:20:59,091| [1-Epoch: 53]   [loss avg: 0.2340]   [current loss: 0.0022]
+2025-09-13 12:20:59,308| [1-Epoch: 54]   [loss avg: 0.2299]   [current loss: 0.0022]
+2025-09-13 12:20:59,528| [1-Epoch: 55]   [loss avg: 0.2259]   [current loss: 0.0023]
+2025-09-13 12:20:59,743| [1-Epoch: 56]   [loss avg: 0.2221]   [current loss: 0.0024]
+2025-09-13 12:20:59,961| [1-Epoch: 57]   [loss avg: 0.2185]   [current loss: 0.0020]
+2025-09-13 12:21:00,200| [1-Epoch: 58]   [loss avg: 0.2149]   [current loss: 0.0023]
+2025-09-13 12:21:00,420| [1-Epoch: 59]   [loss avg: 0.2115]   [current loss: 0.0023]
+2025-09-13 12:21:00,640| [1-Epoch: 60]   [loss avg: 0.2082]   [current loss: 0.0022]
+2025-09-13 12:21:00,861| [1-Epoch: 61]   [loss avg: 0.2050]   [current loss: 0.0021]
+2025-09-13 12:21:01,083| [1-Epoch: 62]   [loss avg: 0.2019]   [current loss: 0.0023]
+2025-09-13 12:21:01,306| [1-Epoch: 63]   [loss avg: 0.1989]   [current loss: 0.0021]
+2025-09-13 12:21:01,524| [1-Epoch: 64]   [loss avg: 0.1960]   [current loss: 0.0021]
+2025-09-13 12:21:01,745| [1-Epoch: 65]   [loss avg: 0.1931]   [current loss: 0.0020]
+2025-09-13 12:21:01,991| [1-Epoch: 66]   [loss avg: 0.1904]   [current loss: 0.0020]
+2025-09-13 12:21:02,209| [1-Epoch: 67]   [loss avg: 0.1877]   [current loss: 0.0024]
+2025-09-13 12:21:02,442| [1-Epoch: 68]   [loss avg: 0.1852]   [current loss: 0.0023]
+2025-09-13 12:21:02,666| [1-Epoch: 69]   [loss avg: 0.1826]   [current loss: 0.0020]
+2025-09-13 12:21:02,895| [1-Epoch: 70]   [loss avg: 0.1802]   [current loss: 0.0022]
+2025-09-13 12:21:03,115| [1-Epoch: 71]   [loss avg: 0.1778]   [current loss: 0.0020]
+2025-09-13 12:21:03,336| [1-Epoch: 72]   [loss avg: 0.1755]   [current loss: 0.0019]
+2025-09-13 12:21:03,575| [1-Epoch: 73]   [loss avg: 0.1733]   [current loss: 0.0020]
+2025-09-13 12:21:03,796| [1-Epoch: 74]   [loss avg: 0.1711]   [current loss: 0.0019]
+2025-09-13 12:21:04,024| [1-Epoch: 75]   [loss avg: 0.1690]   [current loss: 0.0018]
+2025-09-13 12:21:04,262| [1-Epoch: 76]   [loss avg: 0.1669]   [current loss: 0.0022]
+2025-09-13 12:21:04,488| [1-Epoch: 77]   [loss avg: 0.1649]   [current loss: 0.0018]
+2025-09-13 12:21:04,705| [1-Epoch: 78]   [loss avg: 0.1629]   [current loss: 0.0020]
+2025-09-13 12:21:04,921| [1-Epoch: 79]   [loss avg: 0.1610]   [current loss: 0.0019]
+2025-09-13 12:21:05,139| [1-Epoch: 80]   [loss avg: 0.1591]   [current loss: 0.0018]
+2025-09-13 12:21:05,359| [1-Epoch: 81]   [loss avg: 0.1573]   [current loss: 0.0022]
+2025-09-13 12:21:05,576| [1-Epoch: 82]   [loss avg: 0.1555]   [current loss: 0.0018]
+2025-09-13 12:21:05,813| [1-Epoch: 83]   [loss avg: 0.1538]   [current loss: 0.0019]
+2025-09-13 12:21:06,032| [1-Epoch: 84]   [loss avg: 0.1521]   [current loss: 0.0018]
+2025-09-13 12:21:06,264| [1-Epoch: 85]   [loss avg: 0.1504]   [current loss: 0.0019]
+2025-09-13 12:21:06,483| [1-Epoch: 86]   [loss avg: 0.1488]   [current loss: 0.0018]
+2025-09-13 12:21:06,699| [1-Epoch: 87]   [loss avg: 0.1472]   [current loss: 0.0018]
+2025-09-13 12:21:06,918| [1-Epoch: 88]   [loss avg: 0.1457]   [current loss: 0.0018]
+2025-09-13 12:21:07,136| [1-Epoch: 89]   [loss avg: 0.1441]   [current loss: 0.0020]
+2025-09-13 12:21:07,351| [1-Epoch: 90]   [loss avg: 0.1427]   [current loss: 0.0018]
+2025-09-13 12:21:07,573| [1-Epoch: 91]   [loss avg: 0.1412]   [current loss: 0.0017]
+2025-09-13 12:21:07,808| [1-Epoch: 92]   [loss avg: 0.1398]   [current loss: 0.0018]
+2025-09-13 12:21:08,032| [1-Epoch: 93]   [loss avg: 0.1384]   [current loss: 0.0019]
+2025-09-13 12:21:08,258| [1-Epoch: 94]   [loss avg: 0.1370]   [current loss: 0.0018]
+2025-09-13 12:21:08,480| [1-Epoch: 95]   [loss avg: 0.1357]   [current loss: 0.0018]
+2025-09-13 12:21:08,706| [1-Epoch: 96]   [loss avg: 0.1344]   [current loss: 0.0016]
+2025-09-13 12:21:08,949| [1-Epoch: 97]   [loss avg: 0.1331]   [current loss: 0.0018]
+2025-09-13 12:21:09,166| [1-Epoch: 98]   [loss avg: 0.1319]   [current loss: 0.0016]
+2025-09-13 12:21:09,384| [1-Epoch: 99]   [loss avg: 0.1306]   [current loss: 0.0019]
+2025-09-13 12:21:09,602| [1-Epoch: 100]   [loss avg: 0.1294]   [current loss: 0.0016]
+2025-09-13 12:21:09,846| [1-Epoch: 101]   [loss avg: 0.1282]   [current loss: 0.0018]
+2025-09-13 12:21:10,080| [1-Epoch: 102]   [loss avg: 0.1271]   [current loss: 0.0016]
+2025-09-13 12:21:10,313| [1-Epoch: 103]   [loss avg: 0.1259]   [current loss: 0.0017]
+2025-09-13 12:21:10,546| [1-Epoch: 104]   [loss avg: 0.1248]   [current loss: 0.0018]
+2025-09-13 12:21:10,767| [1-Epoch: 105]   [loss avg: 0.1237]   [current loss: 0.0018]
+2025-09-13 12:21:10,986| [1-Epoch: 106]   [loss avg: 0.1227]   [current loss: 0.0019]
+2025-09-13 12:21:11,204| [1-Epoch: 107]   [loss avg: 0.1216]   [current loss: 0.0016]
+2025-09-13 12:21:11,445| [1-Epoch: 108]   [loss avg: 0.1206]   [current loss: 0.0015]
+2025-09-13 12:21:11,690| [1-Epoch: 109]   [loss avg: 0.1195]   [current loss: 0.0017]
+2025-09-13 12:21:11,909| [1-Epoch: 110]   [loss avg: 0.1185]   [current loss: 0.0014]
+2025-09-13 12:21:12,142| [1-Epoch: 111]   [loss avg: 0.1176]   [current loss: 0.0016]
+2025-09-13 12:21:12,363| [1-Epoch: 112]   [loss avg: 0.1166]   [current loss: 0.0017]
+2025-09-13 12:21:12,583| [1-Epoch: 113]   [loss avg: 0.1156]   [current loss: 0.0016]
+2025-09-13 12:21:12,799| [1-Epoch: 114]   [loss avg: 0.1147]   [current loss: 0.0015]
+2025-09-13 12:21:13,022| [1-Epoch: 115]   [loss avg: 0.1138]   [current loss: 0.0015]
+2025-09-13 12:21:13,238| [1-Epoch: 116]   [loss avg: 0.1129]   [current loss: 0.0015]
+2025-09-13 12:21:13,458| [1-Epoch: 117]   [loss avg: 0.1120]   [current loss: 0.0015]
+2025-09-13 12:21:13,678| [1-Epoch: 118]   [loss avg: 0.1111]   [current loss: 0.0014]
+2025-09-13 12:21:13,911| [1-Epoch: 119]   [loss avg: 0.1103]   [current loss: 0.0015]
+2025-09-13 12:21:14,126| [1-Epoch: 120]   [loss avg: 0.1094]   [current loss: 0.0015]
+2025-09-13 12:21:14,349| [1-Epoch: 121]   [loss avg: 0.1086]   [current loss: 0.0014]
+2025-09-13 12:21:14,595| [1-Epoch: 122]   [loss avg: 0.1078]   [current loss: 0.0015]
+2025-09-13 12:21:14,811| [1-Epoch: 123]   [loss avg: 0.1070]   [current loss: 0.0016]
+2025-09-13 12:21:15,031| [1-Epoch: 124]   [loss avg: 0.1062]   [current loss: 0.0015]
+2025-09-13 12:21:15,252| [1-Epoch: 125]   [loss avg: 0.1054]   [current loss: 0.0019]
+2025-09-13 12:21:15,472| [1-Epoch: 126]   [loss avg: 0.1046]   [current loss: 0.0013]
+2025-09-13 12:21:15,713| [1-Epoch: 127]   [loss avg: 0.1039]   [current loss: 0.0013]
+2025-09-13 12:21:15,944| [1-Epoch: 128]   [loss avg: 0.1031]   [current loss: 0.0013]
+2025-09-13 12:21:16,165| [1-Epoch: 129]   [loss avg: 0.1024]   [current loss: 0.0014]
+2025-09-13 12:21:16,385| [1-Epoch: 130]   [loss avg: 0.1016]   [current loss: 0.0014]
+2025-09-13 12:21:16,605| [1-Epoch: 131]   [loss avg: 0.1009]   [current loss: 0.0013]
+2025-09-13 12:21:16,831| [1-Epoch: 132]   [loss avg: 0.1002]   [current loss: 0.0014]
+2025-09-13 12:21:17,048| [1-Epoch: 133]   [loss avg: 0.0995]   [current loss: 0.0014]
+2025-09-13 12:21:17,268| [1-Epoch: 134]   [loss avg: 0.0988]   [current loss: 0.0015]
+2025-09-13 12:21:17,486| [1-Epoch: 135]   [loss avg: 0.0982]   [current loss: 0.0013]
+2025-09-13 12:21:17,720| [1-Epoch: 136]   [loss avg: 0.0975]   [current loss: 0.0012]
+2025-09-13 12:21:17,964| [1-Epoch: 137]   [loss avg: 0.0969]   [current loss: 0.0013]
+2025-09-13 12:21:18,181| [1-Epoch: 138]   [loss avg: 0.0962]   [current loss: 0.0014]
+2025-09-13 12:21:18,411| [1-Epoch: 139]   [loss avg: 0.0956]   [current loss: 0.0016]
+2025-09-13 12:21:18,632| [1-Epoch: 140]   [loss avg: 0.0949]   [current loss: 0.0014]
+2025-09-13 12:21:18,848| [1-Epoch: 141]   [loss avg: 0.0943]   [current loss: 0.0013]
+2025-09-13 12:21:19,075| [1-Epoch: 142]   [loss avg: 0.0937]   [current loss: 0.0014]
+2025-09-13 12:21:19,295| [1-Epoch: 143]   [loss avg: 0.0931]   [current loss: 0.0012]
+2025-09-13 12:21:19,533| [1-Epoch: 144]   [loss avg: 0.0925]   [current loss: 0.0014]
+2025-09-13 12:21:19,760| [1-Epoch: 145]   [loss avg: 0.0919]   [current loss: 0.0013]
+2025-09-13 12:21:19,982| [1-Epoch: 146]   [loss avg: 0.0914]   [current loss: 0.0013]
+2025-09-13 12:21:20,201| [1-Epoch: 147]   [loss avg: 0.0908]   [current loss: 0.0013]
+2025-09-13 12:21:20,430| [1-Epoch: 148]   [loss avg: 0.0902]   [current loss: 0.0012]
+2025-09-13 12:21:20,648| [1-Epoch: 149]   [loss avg: 0.0897]   [current loss: 0.0012]
+2025-09-13 12:21:20,868| [1-Epoch: 150]   [loss avg: 0.0891]   [current loss: 0.0013]
+2025-09-13 12:21:21,091| [1-Epoch: 151]   [loss avg: 0.0886]   [current loss: 0.0013]
+2025-09-13 12:21:21,318| [1-Epoch: 152]   [loss avg: 0.0880]   [current loss: 0.0013]
+2025-09-13 12:21:21,534| [1-Epoch: 153]   [loss avg: 0.0875]   [current loss: 0.0011]
+2025-09-13 12:21:21,768| [1-Epoch: 154]   [loss avg: 0.0870]   [current loss: 0.0011]
+2025-09-13 12:21:21,996| [1-Epoch: 155]   [loss avg: 0.0865]   [current loss: 0.0011]
+2025-09-13 12:21:22,237| [1-Epoch: 156]   [loss avg: 0.0860]   [current loss: 0.0012]
+2025-09-13 12:21:22,456| [1-Epoch: 157]   [loss avg: 0.0855]   [current loss: 0.0012]
+2025-09-13 12:21:22,670| [1-Epoch: 158]   [loss avg: 0.0850]   [current loss: 0.0012]
+2025-09-13 12:21:22,885| [1-Epoch: 159]   [loss avg: 0.0845]   [current loss: 0.0012]
+2025-09-13 12:21:23,103| [1-Epoch: 160]   [loss avg: 0.0840]   [current loss: 0.0012]
+2025-09-13 12:21:23,322| [1-Epoch: 161]   [loss avg: 0.0835]   [current loss: 0.0011]
+2025-09-13 12:21:23,539| [1-Epoch: 162]   [loss avg: 0.0830]   [current loss: 0.0012]
+2025-09-13 12:21:23,757| [1-Epoch: 163]   [loss avg: 0.0826]   [current loss: 0.0013]
+2025-09-13 12:21:23,983| [1-Epoch: 164]   [loss avg: 0.0821]   [current loss: 0.0012]
+2025-09-13 12:21:24,202| [1-Epoch: 165]   [loss avg: 0.0817]   [current loss: 0.0011]
+2025-09-13 12:21:24,436| [1-Epoch: 166]   [loss avg: 0.0812]   [current loss: 0.0011]
+2025-09-13 12:21:24,657| [1-Epoch: 167]   [loss avg: 0.0808]   [current loss: 0.0012]
+2025-09-13 12:21:24,888| [1-Epoch: 168]   [loss avg: 0.0803]   [current loss: 0.0012]
+2025-09-13 12:21:25,111| [1-Epoch: 169]   [loss avg: 0.0799]   [current loss: 0.0012]
+2025-09-13 12:21:25,334| [1-Epoch: 170]   [loss avg: 0.0795]   [current loss: 0.0012]
+2025-09-13 12:21:25,555| [1-Epoch: 171]   [loss avg: 0.0790]   [current loss: 0.0013]
+2025-09-13 12:21:25,783| [1-Epoch: 172]   [loss avg: 0.0786]   [current loss: 0.0012]
+2025-09-13 12:21:26,007| [1-Epoch: 173]   [loss avg: 0.0782]   [current loss: 0.0011]
+2025-09-13 12:21:26,226| [1-Epoch: 174]   [loss avg: 0.0778]   [current loss: 0.0012]
+2025-09-13 12:21:26,446| [1-Epoch: 175]   [loss avg: 0.0774]   [current loss: 0.0011]
+2025-09-13 12:21:26,662| [1-Epoch: 176]   [loss avg: 0.0770]   [current loss: 0.0011]
+2025-09-13 12:21:26,880| [1-Epoch: 177]   [loss avg: 0.0766]   [current loss: 0.0012]
+2025-09-13 12:21:27,101| [1-Epoch: 178]   [loss avg: 0.0762]   [current loss: 0.0012]
+2025-09-13 12:21:27,328| [1-Epoch: 179]   [loss avg: 0.0758]   [current loss: 0.0011]
+2025-09-13 12:21:27,553| [1-Epoch: 180]   [loss avg: 0.0754]   [current loss: 0.0011]
+2025-09-13 12:21:27,774| [1-Epoch: 181]   [loss avg: 0.0751]   [current loss: 0.0011]
+2025-09-13 12:21:27,991| [1-Epoch: 182]   [loss avg: 0.0747]   [current loss: 0.0018]
+2025-09-13 12:21:28,218| [1-Epoch: 183]   [loss avg: 0.0743]   [current loss: 0.0011]
+2025-09-13 12:21:28,448| [1-Epoch: 184]   [loss avg: 0.0739]   [current loss: 0.0011]
+2025-09-13 12:21:28,661| [1-Epoch: 185]   [loss avg: 0.0736]   [current loss: 0.0013]
+2025-09-13 12:21:28,880| [1-Epoch: 186]   [loss avg: 0.0732]   [current loss: 0.0012]
+2025-09-13 12:21:29,097| [1-Epoch: 187]   [loss avg: 0.0729]   [current loss: 0.0015]
+2025-09-13 12:21:29,314| [1-Epoch: 188]   [loss avg: 0.0725]   [current loss: 0.0011]
+2025-09-13 12:21:29,534| [1-Epoch: 189]   [loss avg: 0.0722]   [current loss: 0.0013]
+2025-09-13 12:21:29,747| [1-Epoch: 190]   [loss avg: 0.0718]   [current loss: 0.0014]
+2025-09-13 12:21:29,966| [1-Epoch: 191]   [loss avg: 0.0715]   [current loss: 0.0011]
+2025-09-13 12:21:30,201| [1-Epoch: 192]   [loss avg: 0.0712]   [current loss: 0.0011]
+2025-09-13 12:21:30,430| [1-Epoch: 193]   [loss avg: 0.0708]   [current loss: 0.0011]
+2025-09-13 12:21:30,653| [1-Epoch: 194]   [loss avg: 0.0705]   [current loss: 0.0011]
+2025-09-13 12:21:30,870| [1-Epoch: 195]   [loss avg: 0.0702]   [current loss: 0.0013]
+2025-09-13 12:21:31,092| [1-Epoch: 196]   [loss avg: 0.0698]   [current loss: 0.0012]
+2025-09-13 12:21:31,309| [1-Epoch: 197]   [loss avg: 0.0695]   [current loss: 0.0012]
+2025-09-13 12:21:31,535| [1-Epoch: 198]   [loss avg: 0.0692]   [current loss: 0.0012]
+2025-09-13 12:21:31,759| [1-Epoch: 199]   [loss avg: 0.0689]   [current loss: 0.0012]
+2025-09-13 12:21:31,983| [1-Epoch: 200]   [loss avg: 0.0686]   [current loss: 0.0012]
+2025-09-13 12:21:31,983| Finished Training
+2025-09-13 12:21:35,005| 45.63 Training_Time (s)
+2025-09-13 12:21:35,005| 3.01 Test_time (s)
+2025-09-13 12:21:35,005| 99.75 Overall accuracy (%)
+2025-09-13 12:21:35,005| 99.63 Average accuracy (%)
+2025-09-13 12:21:35,005| 99.67 Kappa accuracy (%)
+2025-09-13 12:21:35,005| 
+['99.72', '99.96', '100.00', '100.00', '99.97', '98.10'] Each accuracy (%)
+2025-09-13 12:21:35,005| 
+              precision    recall  f1-score   support
+
+           0     1.0000    0.9972    0.9986      3905
+           1     0.9813    0.9996    0.9904      2778
+           2     0.9639    1.0000    0.9816       374
+           3     1.0000    1.0000    1.0000      8969
+           4     0.9995    0.9997    0.9996     10317
+           5     0.9997    0.9810    0.9902      3052
+
+    accuracy                         0.9975     29395
+   macro avg     0.9907    0.9963    0.9934     29395
+weighted avg     0.9976    0.9975    0.9975     29395
+
+2025-09-13 12:21:35,005| 
+[[ 3894     0    11     0     0     0]
+ [    0  2777     0     0     0     1]
+ [    0     0   374     0     0     0]
+ [    0     0     0  8969     0     0]
+ [    0     0     3     0 10314     0]
+ [    0    53     0     0     5  2994]]
+2025-09-13 12:21:35,005| ------Get classification results successful-------
+2025-09-13 12:21:35,005| Total running time: 56.04 s

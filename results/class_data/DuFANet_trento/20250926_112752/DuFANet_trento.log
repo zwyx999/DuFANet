@@ -1,0 +1,59 @@
+2025-09-26 11:27:52,767| ========================================================================================
+2025-09-26 11:27:52,767| experiment log file saved at results/class_data\DuFANet_trento\20250926_112752
+2025-09-26 11:27:52,767| *******************       start  args      *******************
+2025-09-26 11:27:52,767| model_type:DuFANet
+2025-09-26 11:27:52,767| dataset_name:trento
+2025-09-26 11:27:52,767| batch_size:144
+2025-09-26 11:27:52,767| pca_components:30
+2025-09-26 11:27:52,767| hsi_channels:30
+2025-09-26 11:27:52,767| lidar_channels:1
+2025-09-26 11:27:52,767| num_tokens:121
+2025-09-26 11:27:52,767| hsi_patch_size:13
+2025-09-26 11:27:52,767| lidar_patch_size:13
+2025-09-26 11:27:52,767| epochs:200
+2025-09-26 11:27:52,767| times:1
+2025-09-26 11:27:52,767| lr:0.0005
+2025-09-26 11:27:52,767| work_dirs:results/class_data\DuFANet_trento\20250926_112752
+2025-09-26 11:27:52,767| seed:0
+2025-09-26 11:27:52,767| color_map_dir:results/class_picture
+2025-09-26 11:27:52,767| device:cuda:0
+2025-09-26 11:27:52,767| num_classes:6
+2025-09-26 11:27:52,767| time:20250926_112752
+2025-09-26 11:27:52,767| log_file_name:DuFANet_trento.log
+2025-09-26 11:27:52,767| logger:<Logger logger (DEBUG)>
+2025-09-26 11:27:52,767| *******************        end   args     *******************
+2025-09-26 11:27:52,880| hsi data shape: (166, 600, 63)
+2025-09-26 11:27:52,880| Lidar data shape:(166, 600)
+2025-09-26 11:27:52,880| Label shape:(166, 600)
+2025-09-26 11:27:52,880| 
+... ... PCA tranformation ... ...
+2025-09-26 11:27:52,927| Data shape after PCA: (166, 600, 30)
+2025-09-26 11:27:52,930| num_classes = 6
+2025-09-26 11:27:52,999| 
+... ... create train & test data ... ...
+2025-09-26 11:27:53,072| Train size:819
+2025-09-26 11:27:53,072| Test size: 29395
+2025-09-26 11:27:53,072| 
+Class distribution:
+2025-09-26 11:27:53,072| Apples: Train samples = 129, Test samples = 3905
+2025-09-26 11:27:53,072| Buildings: Train samples = 125, Test samples = 2778
+2025-09-26 11:27:53,073| Ground: Train samples = 105, Test samples = 374
+2025-09-26 11:27:53,073| Woods: Train samples = 154, Test samples = 8969
+2025-09-26 11:27:53,073| Vineyard: Train samples = 184, Test samples = 10317
+2025-09-26 11:27:53,073| Roads: Train samples = 122, Test samples = 3052
+2025-09-26 11:27:53,073| 
+Class distribution:
+2025-09-26 11:27:53,073| Class 1: Train samples = 129, Test samples = 3905
+2025-09-26 11:27:53,073| Class 2: Train samples = 125, Test samples = 2778
+2025-09-26 11:27:53,073| Class 3: Train samples = 105, Test samples = 374
+2025-09-26 11:27:53,073| Class 4: Train samples = 154, Test samples = 8969
+2025-09-26 11:27:53,074| Class 5: Train samples = 184, Test samples = 10317
+2025-09-26 11:27:53,074| Class 6: Train samples = 122, Test samples = 3052
+2025-09-26 11:27:53,074| 
+-----Selecting Small Cube from the Original Cube Data-----
+2025-09-26 11:27:53,074| begin
+2025-09-26 11:28:01,919| after transpose: hsi_train: (819, 30, 13, 13)
+2025-09-26 11:28:01,919| after transpose: hsi_test: (29395, 30, 13, 13)
+2025-09-26 11:28:01,919| after transpose: lidar_train_data: (819, 13, 13)
+2025-09-26 11:28:01,919| after transpose: lidar_test_data: (29395, 13, 13)
+2025-09-26 11:28:01,939| end
